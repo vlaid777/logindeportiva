@@ -1,0 +1,117 @@
+/* === VARIABLES CENTRALES === */
+:root {
+  --primary: #f2c100;
+  --primary-light: #ffe37a;
+  --primary-dark: #c39200;
+
+  --secondary: #0f6b4a;
+  --secondary-light: #34a56b;
+  --secondary-dark: #072c1e;
+
+  --accent-blue: #1e66b8;
+  --bg-dark: #073a2a;
+  --bg-darker: #021f16;
+  --bg-login: #0f6b4a;
+
+  --text: #061014;
+  --text-light: #ffffff;
+  --text-muted: rgba(6, 16, 20, 0.6);
+
+  --shadow: rgba(2, 46, 34, 0.35);
+  --shadow-soft: rgba(2, 46, 34, 0.12);
+}
+
+/* === RESET Y TIPOGRAFÍA === */
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI", system-ui, sans-serif; }
+body { height:100vh; overflow:hidden; background: linear-gradient(135deg, var(--bg-darker), var(--bg-dark)); }
+
+/* === CONTENEDOR PRINCIPAL === */
+.container { display:flex; height:100vh; width:100%; gap:28px; align-items:stretch; }
+
+/* === PANEL LOGIN === */
+.login { flex:1; display:flex; justify-content:center; align-items:center; position:relative; overflow:hidden; background: linear-gradient(135deg, var(--secondary-dark), var(--secondary)); z-index:2; }
+.login::after { content:""; position:absolute; top:0; right:0; width:14px; height:100%; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.06)); box-shadow:-10px 0 30px rgba(2,46,34,0.16); pointer-events:none; border-left:1px solid rgba(255,255,255,0.06); }
+.info { position:relative; z-index:1; }
+
+/* === LOGIN BOX (glassmorphism) === */
+.login-box { width:360px; padding:44px 40px; border-radius:24px; background: rgba(255,255,255,0.08); backdrop-filter: blur(25px); box-shadow:0 20px 50px var(--shadow-soft); border:1px solid rgba(255,255,255,0.15); position:relative; z-index:10; transition:transform 0.3s; color:#061014; }
+.login-box:hover { transform: translateY(-5px); }
+.login-box h2 { font-size:28px; color:inherit; margin-bottom:10px; }
+.login-box p { font-size:14px; color:rgba(6,16,20,0.85); margin-bottom:28px; }
+.login-box input { width:100%; padding:14px 16px; margin-bottom:16px; border-radius:14px; border:1px solid rgba(0,0,0,0.08); font-size:14px; background: rgba(255,255,255,0.9); color:#061014; transition: all 0.3s; }
+.login-box input::placeholder { color: rgba(6,16,20,0.45); }
+.login-box input:focus { outline:none; border-color: var(--primary-light); box-shadow: 0 0 0 4px rgba(255,183,0,0.2); background: rgba(255,255,255,0.12); }
+.login-box button { width:100%; padding:15px; border:none; border-radius:999px; background:linear-gradient(90deg, var(--secondary-dark), var(--primary)); color: var(--text-light); font-size:16px; font-weight:600; cursor:pointer; transition:all 0.3s; }
+.login-box button:hover { transform:translateY(-3px); box-shadow:0 20px 40px var(--shadow); }
+
+/* === WAVES ANIMATED === */
+.wave-container { position:absolute; bottom:0; left:0; width:100%; height:100%; z-index:1; overflow:hidden; }
+.wave { position:absolute; bottom:0; width:200%; height:100%; opacity:0.5; animation: waveMove 14s ease-in-out infinite; }
+.wave:nth-child(1) path { fill: var(--primary); opacity:0.75; }
+.wave:nth-child(2) path { fill: var(--primary-light); opacity:0.45; }
+.wave:nth-child(3) path { fill: var(--accent-blue); opacity:0.35; }
+.wave:nth-child(4) path { fill: var(--secondary-light); opacity:0.25; }
+@keyframes waveMove { 0%{transform:translateX(0) translateY(0);} 50%{transform:translateX(-25%) translateY(3%);} 100%{transform:translateX(0) translateY(0);} }
+
+/* === PANEL INFO === */
+.info { flex:1; background: linear-gradient(180deg, rgba(0,0,0,0.38), rgba(0,0,0,0.38)), url("../img/foto1.jpg"); background-size:cover; background-position:center; background-repeat:no-repeat; color:var(--text-light); display:flex; align-items:center; justify-content:center; padding:80px; position:relative; }
+.info-content { max-width:460px; }
+.info-content h1 { font-size:45px; margin-bottom:30px; transform:translateY(-250px); line-height:1.05; }
+.info-content p { line-height:1.05; text-align:justify; font-size:25px; opacity:0.9; transform:translateY(-250px); }
+
+/* === DIVISOR === */
+.divider { width:100px; display:flex; align-items:center; justify-content:center; z-index:4; pointer-events:none; overflow:visible; }
+.divider svg { width:160px; height:120vh; max-height:900px; display:block; filter:drop-shadow(0 12px 30px rgba(2,46,34,0.12)); transform:rotate(-18deg); transform-origin:center; }
+
+/* RESPONSIVE */
+@media(max-width:900px) { .divider{display:none;} .container{gap:16px; padding:12px; flex-direction:column;} }
+
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap; /* permite que los 3 botones quepan */
+  margin-bottom: 16px;
+}
+/* === BOTONES DE PESTAÑAS MINIMALISTAS Y DISTINTOS === */
+.tab-button {
+  flex: 1;                        /* cada botón ocupa el mismo espacio */
+  margin: 0 4px;                   /* separación pequeña entre ellos */
+  padding: 6px 0;                  /* más compacto */
+  background: rgba(255, 255, 255, 0.08); /* fondo muy suave */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* borde fino, sutil */
+  border-radius: 8px;              /* esquinas suaves pero discretas */
+  color: rgba(255, 255, 255, 0.8); /* texto visible pero no fuerte */
+  font-weight: 500;
+  font-size: 13px;                 /* un poco más pequeño que el principal */
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Espaciado del primer y último botón para que no se peguen al borde */
+.tab-button:first-child { margin-left: 0; }
+.tab-button:last-child { margin-right: 0; }
+
+/* Estado activo: fondo ligeramente más fuerte y texto destacado */
+.tab-button.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+/* Hover: solo cambia el fondo */
+.tab-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+/* === CONTENIDO DE PESTAÑAS === */
+.tab-content {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+.tab-content.active {
+  display: flex;
+}
+
